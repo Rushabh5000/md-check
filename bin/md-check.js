@@ -5,7 +5,6 @@ const fs    = require('fs');
 const path  = require('path');
 const http  = require('http');
 const https = require('https');
-const url   = require('url');
 
 const VERSION = '1.0.0';
 
@@ -87,9 +86,9 @@ function findMarkdownFiles(dir, pattern) {
 // ─── HTTP/HTTPS checker ───────────────────────────────────────────────────────
 function checkHTTP(href, timeout) {
   return new Promise(resolve => {
-    const parsed = url.parse(href);
+    const parsed = new URL(href);
     const mod    = parsed.protocol === 'https:' ? https : http;
-    const opts   = { hostname: parsed.hostname, path: parsed.path || '/', method: 'HEAD', timeout };
+    const opts   = { hostname: parsed.hostname, path: parsed.pathname + (parsed.search || '') || '/', method: 'HEAD', timeout };
 
     const req = mod.request(opts, res => {
       const status = res.statusCode;

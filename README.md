@@ -114,6 +114,19 @@ MIT
 
 ---
 
+## Scan your dependencies for free
+
+This tool has zero dependencies by design — but your other projects might not be so lean. **[DepWarden](https://depwarden.in)** scans any `package.json`, `pom.xml`, `requirements.txt`, `go.mod`, or lockfile for vulnerabilities, licence issues, and supply-chain risks. Anonymous, no account needed, results in seconds.
+
+---
+
+## Support & Feedback
+
+Found a bug or have a suggestion? Email [hello@depwarden.in](mailto:hello@depwarden.in) or [raise a support ticket](https://depwarden.in/support).
+
+---
+
+
 <div align="center">
 
 **Built to solve, shared to help — Rushabh Shah 🛠️✨**
