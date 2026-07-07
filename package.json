@@ -1,0 +1,24 @@
+{
+  "name": "md-check",
+  "version": "1.0.0",
+  "description": "Markdown link checker — local files, HTTP/HTTPS, anchors — zero dependencies",
+  "bin": {
+    "md-check": "./bin/md-check.js"
+  },
+  "keywords": [
+    "markdown",
+    "links",
+    "broken-links",
+    "cli",
+    "lint",
+    "documentation",
+    "zero-dependencies"
+  ],
+  "author": "Rushabh Shah",
+  "license": "MIT",
+  "engines": { "node": ">=14" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rushabh5000/md-check"
+  }
+}
