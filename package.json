@@ -1,9 +1,9 @@
 {
-  "name": "md-check",
+  "name": "@lowdep/md-check",
   "version": "1.0.0",
   "description": "Markdown link checker — local files, HTTP/HTTPS, anchors — zero dependencies",
   "bin": {
-    "md-check": "./bin/md-check.js"
+    "md-check": "bin/md-check.js"
   },
   "keywords": [
     "markdown",
@@ -28,8 +28,18 @@
   "engines": {
     "node": ">=14"
   },
+  "files": [
+    "bin/"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rushabh5000/md-check"
+    "url": "git+https://github.com/Rushabh5000/md-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rushabh5000/md-check/issues"
+  },
+  "homepage": "https://github.com/Rushabh5000/md-check#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
