@@ -171,8 +171,13 @@ async function runConcurrent(tasks, concurrency) {
 }
 
 // ─── CLI ──────────────────────────────────────────────────────────────────────
-const args       = process.argv.slice(2);
-const positional = args.filter(a => !a.startsWith('-'));
+const args        = process.argv.slice(2);
+const VALUE_FLAGS  = new Set(['--concurrency', '--timeout']);
+const positional = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i].startsWith('-')) { if (VALUE_FLAGS.has(args[i])) i++; }
+  else positional.push(args[i]);
+}
 
 function getFlag(f) {
   const i = args.indexOf(f);
