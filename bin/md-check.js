@@ -20,29 +20,40 @@ const yellow = t => c('33', t);
 const cyan   = t => c('36', t);
 
 // ─── Link extraction ──────────────────────────────────────────────────────────
+function stripCodeBlocks(content) {
+  // Replace fenced code blocks with blank lines (preserve line count)
+  let out = content.replace(/^```[\s\S]*?^```/gm, m => m.split('\n').map(() => '').join('\n'));
+  // Replace indented code blocks (4 spaces / tab prefix)
+  out = out.replace(/^(?: {4}|\t).*/gm, '');
+  // Replace inline code spans
+  out = out.replace(/`[^`\n]+`/g, m => ' '.repeat(m.length));
+  return out;
+}
+
 function extractLinks(content, filePath) {
+  const stripped = stripCodeBlocks(content);
   const links = [];
 
   // Markdown links: [text](url) and [text](url "title")
   const mdLink = /\[([^\]]*)\]\(([^)]+)\)/g;
   let m;
-  while ((m = mdLink.exec(content)) !== null) {
+  while ((m = mdLink.exec(stripped)) !== null) {
     const rawHref = m[2].split(/\s+"/)[0].trim();  // strip optional title
-    const lineNum = content.slice(0, m.index).split('\n').length;
+    const lineNum = stripped.slice(0, m.index).split('\n').length;
     links.push({ href: rawHref, text: m[1], line: lineNum, file: filePath });
   }
 
   // Reference-style link definitions: [id]: url
   const refDef = /^\s*\[([^\]]+)\]:\s*(\S+)/gm;
-  while ((m = refDef.exec(content)) !== null) {
-    const lineNum = content.slice(0, m.index).split('\n').length;
+  while ((m = refDef.exec(stripped)) !== null) {
+    const lineNum = stripped.slice(0, m.index).split('\n').length;
     links.push({ href: m[2], text: m[1], line: lineNum, file: filePath });
   }
 
   // HTML anchor hrefs: href="..." or href='...'
   const htmlHref = /href=["']([^"']+)["']/gi;
-  while ((m = htmlHref.exec(content)) !== null) {
-    const lineNum = content.slice(0, m.index).split('\n').length;
+  while ((m = htmlHref.exec(stripped)) !== null) {
+    const lineNum = stripped.slice(0, m.index).split('\n').length;
     links.push({ href: m[1], text: '(html)', line: lineNum, file: filePath });
   }
 
