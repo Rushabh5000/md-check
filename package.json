@@ -12,11 +12,22 @@
     "cli",
     "lint",
     "documentation",
-    "zero-dependencies"
+    "zero-dependencies",
+    "markdown link checker",
+    "broken links",
+    "dead links",
+    "link validator",
+    "check markdown links",
+    "markdown-link-check alternative",
+    "lychee alternative",
+    "docs ci",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",
-  "engines": { "node": ">=14" },
+  "engines": {
+    "node": ">=14"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rushabh5000/md-check"

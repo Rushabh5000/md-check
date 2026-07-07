@@ -1,5 +1,8 @@
 # md-check
 
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![Node](https://img.shields.io/badge/node-%3E%3D14-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
+
 Markdown link checker for local files, HTTP/HTTPS URLs, and heading anchors. Zero dependencies.
 
 ---
@@ -102,3 +105,19 @@ Exit code is `1` if any broken links are found.
 ## License
 
 MIT
+
+---
+
+## Keywords
+
+`markdown link checker` · `broken links` · `dead links` · `link validator` · `check markdown links` · `markdown-link-check alternative` · `lychee alternative` · `docs ci` · `zero dependencies` · `cli`
+
+---
+
+<div align="center">
+
+**Built to solve, shared to help — Rushabh Shah 🛠️✨**
+
+<sub>One of 40+ zero-dependency developer CLI tools — no <code>node_modules</code>, ever.</sub>
+
+</div>
