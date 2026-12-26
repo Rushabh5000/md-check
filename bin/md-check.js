@@ -324,4 +324,9 @@ if (!noExternal) {
   }
 
   process.exit(broken > 0 || (strict && warnings > 0) ? 1 : 0);
-})();
+})().catch(err => {
+  console.error(red(`
+md-check: ${err && err.message ? err.message : err}
+`));
+  process.exit(1);
+});
